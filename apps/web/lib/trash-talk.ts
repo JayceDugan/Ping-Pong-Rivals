@@ -20,6 +20,8 @@ const noMatchTalk = [
   "The table is set. The rivalry awaits. Who serves first?",
   "No matches yet? This table isn't going to play itself.",
   "Two paddles, one table, zero excuses. Let's go.",
+  "The cat is judging you both for not playing yet.",
+  "Even the cat is bored. Start a match already!",
 ]
 
 const evenTalk = [
@@ -27,6 +29,8 @@ const evenTalk = [
   "Perfectly balanced. Boringly balanced. Fix it.",
   "All square. This rivalry needs a plot twist.",
   "Tied up. The table demands a tiebreaker.",
+  "The cat is yawning. This needs drama — break the tie!",
+  "Purrfectly tied. The cat demands a deciding match.",
 ]
 
 const closeTalk = [
@@ -34,6 +38,8 @@ const closeTalk = [
   "Too close to call. The pressure is ON.",
   "{trailer} is breathing down {leader}'s neck.",
   "This rivalry is razor thin. Next match is everything.",
+  "The cat is on the edge of its seat. Who takes the lead?",
+  "{trailer} is stalking {leader} like a cat with a laser pointer.",
 ]
 
 const dominantTalk = [
@@ -42,6 +48,9 @@ const dominantTalk = [
   "{trailer} is basically a ball machine at this point.",
   "All hail {leader}. {trailer} can only watch and learn.",
   "{leader} didn't come to play — they came to dominate.",
+  "{leader} is the top cat. {trailer} is still chasing yarn.",
+  "Even the cat feels bad for {trailer} at this point.",
+  "{leader} plays like a cat — swift, ruthless, no mercy.",
 ]
 
 const streakTalk = [
@@ -49,6 +58,7 @@ const streakTalk = [
   "{count} in a row. {name} is unconscious right now.",
   "The streak is at {count}. This is getting embarrassing.",
   "{name} won {count} straight. The other one? In shambles.",
+  "{name} has landed on their feet {count} times in a row. Cat-like reflexes!",
 ]
 
 const revengePrompts = [
@@ -56,6 +66,7 @@ const revengePrompts = [
   "That loss has to sting. Revenge match. NOW.",
   "{loser} got absolutely cooked. Rematch incoming?",
   "You can't end the night like that, {loser}. Run it back.",
+  "The cat believes in you, {loser}. Get back in there!",
 ]
 
 export function getTrashTalk(

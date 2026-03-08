@@ -38,7 +38,7 @@ export default function RootLayout({
           content="width=device-width, initial-scale=1, viewport-fit=cover"
         />
       </head>
-      <body>
+      <body className="paw-pattern min-h-screen">
         <ThemeProvider>
           <GameProvider>
             {children}

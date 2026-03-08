@@ -62,18 +62,38 @@ export default function PlayPage() {
     return (
       <div className="flex min-h-screen flex-col items-center justify-center px-6 pb-24">
         <div className="w-full max-w-sm space-y-6 text-center">
-          <div className="space-y-2">
-            <Trophy className="mx-auto h-16 w-16 text-[var(--gold)]" />
-            <h1 className="text-3xl font-black">
+          <div className="animate-slide-up space-y-3">
+            <div className="relative mx-auto w-fit">
+              <Trophy className="mx-auto h-16 w-16 text-[var(--gold)] drop-shadow-[0_0_20px_var(--gold)]" />
+              <span className="absolute -right-4 -top-2 animate-float text-2xl">
+                🐱
+              </span>
+            </div>
+            <h1 className="bg-gradient-to-r from-[var(--gold)] to-[var(--player1)] bg-clip-text text-3xl font-black text-transparent">
               {result.winner} wins!
             </h1>
-            <p className="font-mono text-xl font-bold tabular-nums">
+            <p className="font-mono text-xl font-bold tabular-nums text-muted-foreground">
               {p1Score} - {p2Score}
             </p>
+            <div className="flex justify-center gap-1 text-sm opacity-50">
+              <span className="animate-paw-bounce">🐾</span>
+              <span
+                className="animate-paw-bounce"
+                style={{ animationDelay: "0.15s" }}
+              >
+                🐾
+              </span>
+              <span
+                className="animate-paw-bounce"
+                style={{ animationDelay: "0.3s" }}
+              >
+                🐾
+              </span>
+            </div>
           </div>
 
           {bet && (
-            <div className="rounded-xl bg-[var(--gold)]/10 px-4 py-3">
+            <div className="animate-slide-up rounded-xl border border-[var(--gold)]/20 bg-[var(--gold)]/5 px-4 py-3">
               <p className="text-sm font-medium">
                 <span className="text-[var(--gold)]">Bet:</span>{" "}
                 {bet}
@@ -82,7 +102,7 @@ export default function PlayPage() {
           )}
 
           {result.newAchievements.length > 0 && (
-            <div className="space-y-2">
+            <div className="animate-slide-up space-y-2">
               <h2 className="text-xs font-bold uppercase tracking-widest text-[var(--gold)]">
                 Achievements Unlocked!
               </h2>
@@ -98,7 +118,7 @@ export default function PlayPage() {
                 return (
                   <div
                     key={ua.achievementId}
-                    className="rounded-lg border border-[var(--gold)]/30 bg-[var(--gold)]/5 px-3 py-2 text-sm"
+                    className="rounded-xl border border-[var(--gold)]/20 bg-[var(--gold)]/5 px-4 py-3 text-sm"
                   >
                     <span className="mr-1">{def.icon}</span>
                     <span className="font-bold">{def.name}</span>
@@ -112,10 +132,10 @@ export default function PlayPage() {
             </div>
           )}
 
-          <div className="flex gap-2">
+          <div className="flex gap-2 pt-2">
             <Button
               variant="outline"
-              className="flex-1 font-bold"
+              className="flex-1 rounded-xl font-bold"
               onClick={() => {
                 setP1Score(0)
                 setP2Score(0)
@@ -126,7 +146,9 @@ export default function PlayPage() {
               Another match
             </Button>
             <Link href="/" className="flex-1">
-              <Button className="w-full font-bold">Done</Button>
+              <Button className="gradient-primary w-full rounded-xl font-bold text-white shadow-lg shadow-primary/20">
+                Done
+              </Button>
             </Link>
           </div>
         </div>
@@ -135,54 +157,62 @@ export default function PlayPage() {
   }
 
   return (
-    <div className="mx-auto max-w-md space-y-6 px-4 pb-24 pt-6">
+    <div className="mx-auto max-w-md space-y-5 px-4 pb-24 pt-6">
       {/* Header */}
       <div className="flex items-center gap-3">
         <Link href="/">
-          <Button variant="ghost" size="icon-sm">
+          <Button
+            variant="ghost"
+            size="icon-sm"
+            className="rounded-xl"
+          >
             <ArrowLeft className="h-4 w-4" />
           </Button>
         </Link>
-        <h1 className="text-lg font-black uppercase tracking-wider">
-          Log Match
+        <h1 className="flex items-center gap-2 text-lg font-black uppercase tracking-wider">
+          <span>🏓</span> Log Match
         </h1>
       </div>
 
       {/* Score inputs */}
-      <div className="rounded-2xl border border-border/50 bg-card p-6">
-        <div className="flex items-start justify-between">
-          <ScoreInput
-            playerName={players.player1.name}
-            score={p1Score}
-            onScoreChange={setP1Score}
-            colorVar="--player1"
-            isWinner={p1Score === 10}
-          />
+      <div className="overflow-hidden rounded-2xl border border-border/40 bg-card">
+        {/* Top gradient accent */}
+        <div className="h-1 bg-gradient-to-r from-[var(--player1)] via-primary to-[var(--player2)]" />
+        <div className="p-6">
+          <div className="flex items-start justify-between">
+            <ScoreInput
+              playerName={players.player1.name}
+              score={p1Score}
+              onScoreChange={setP1Score}
+              colorVar="--player1"
+              isWinner={p1Score === 10}
+            />
 
-          <div className="flex flex-col items-center justify-center pt-8">
-            <span className="text-lg font-black text-muted-foreground/40">
-              VS
-            </span>
+            <div className="flex flex-col items-center justify-center pt-8">
+              <span className="text-lg font-black text-muted-foreground/30">
+                VS
+              </span>
+            </div>
+
+            <ScoreInput
+              playerName={players.player2.name}
+              score={p2Score}
+              onScoreChange={setP2Score}
+              colorVar="--player2"
+              isWinner={p2Score === 10}
+            />
           </div>
 
-          <ScoreInput
-            playerName={players.player2.name}
-            score={p2Score}
-            onScoreChange={setP2Score}
-            colorVar="--player2"
-            isWinner={p2Score === 10}
-          />
+          {!isValid && (p1Score > 0 || p2Score > 0) && (
+            <p className="mt-4 text-center text-xs text-muted-foreground/70">
+              One player needs to reach 10 to log the match
+            </p>
+          )}
         </div>
-
-        {!isValid && (p1Score > 0 || p2Score > 0) && (
-          <p className="mt-4 text-center text-xs text-muted-foreground">
-            One player needs to reach 10 to log the match
-          </p>
-        )}
       </div>
 
       {/* Bet Generator */}
-      <div className="rounded-2xl border border-border/50 bg-card p-6">
+      <div className="rounded-2xl border border-border/40 bg-card p-6">
         <BetGenerator
           onBetSelect={handleBetSelect}
           selectedBet={bet}
@@ -194,12 +224,14 @@ export default function PlayPage() {
         onClick={handleLog}
         disabled={!isValid}
         className={cn(
-          "w-full py-6 text-base font-black",
-          !isValid && "opacity-50"
+          "w-full rounded-xl py-6 text-base font-black transition-all",
+          isValid
+            ? "gradient-primary text-white shadow-lg shadow-primary/20 hover:shadow-xl hover:shadow-primary/30"
+            : "opacity-40"
         )}
       >
         {isValid
-          ? `Log ${p1Score === 10 ? players.player1.name : players.player2.name}'s Victory`
+          ? `Log ${p1Score === 10 ? players.player1.name : players.player2.name}'s Victory 🐾`
           : "Enter final score to log match"}
       </Button>
     </div>

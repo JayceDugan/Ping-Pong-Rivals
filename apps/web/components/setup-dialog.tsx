@@ -19,14 +19,33 @@ export function SetupDialog() {
   return (
     <div className="flex min-h-screen flex-col items-center justify-center px-6">
       <div className="w-full max-w-sm space-y-8 text-center">
-        <div className="space-y-2">
-          <h1 className="text-5xl">🏓</h1>
-          <h2 className="text-2xl font-black tracking-tight">
+        <div className="space-y-3">
+          <div className="animate-float text-6xl">
+            <span role="img" aria-label="cat with paddle">
+              🐱
+            </span>
+          </div>
+          <h2 className="bg-gradient-to-r from-[var(--player1)] to-[var(--player2)] bg-clip-text text-3xl font-black tracking-tight text-transparent">
             Ping Pong Rivals
           </h2>
           <p className="text-sm text-muted-foreground">
-            The table is set. The rivalry awaits.
+            The table is set. The cats are ready. Who dares to play?
           </p>
+          <div className="flex justify-center gap-1 text-lg opacity-40">
+            <span className="animate-paw-bounce">🐾</span>
+            <span
+              className="animate-paw-bounce"
+              style={{ animationDelay: "0.2s" }}
+            >
+              🏓
+            </span>
+            <span
+              className="animate-paw-bounce"
+              style={{ animationDelay: "0.4s" }}
+            >
+              🐾
+            </span>
+          </div>
         </div>
 
         <form onSubmit={handleSubmit} className="space-y-4">
@@ -34,8 +53,8 @@ export function SetupDialog() {
             <label className="text-sm font-medium text-muted-foreground">
               Player 1
             </label>
-            <div className="rounded-lg border border-border/50 bg-muted/30 px-3 py-2.5 text-sm font-medium">
-              Jayce
+            <div className="rounded-xl border border-[var(--player1)]/20 bg-[var(--player1)]/5 px-4 py-3 text-sm font-bold text-[var(--player1)]">
+              🐱 Jayce
             </div>
           </div>
 
@@ -47,17 +66,17 @@ export function SetupDialog() {
               value={name}
               onChange={(e) => setName(e.target.value)}
               placeholder="Enter rival's name..."
-              className="text-sm"
+              className="rounded-xl px-4 py-3 text-sm"
               autoFocus
             />
           </div>
 
           <Button
             type="submit"
-            className="w-full font-bold"
+            className="gradient-primary w-full rounded-xl py-6 font-black text-white shadow-lg shadow-primary/25 transition-all hover:shadow-xl hover:shadow-primary/30"
             disabled={!name.trim()}
           >
-            Let the rivalry begin
+            Let the rivalry begin 🐾
           </Button>
         </form>
       </div>

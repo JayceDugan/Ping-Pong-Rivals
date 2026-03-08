@@ -17,16 +17,18 @@ export function AchievementCard({
   return (
     <div
       className={cn(
-        "flex items-center gap-3 rounded-xl border p-3 transition-all",
+        "flex items-center gap-3 rounded-xl border p-3.5 transition-all",
         unlocked
-          ? "border-[var(--gold)]/30 bg-[var(--gold)]/5"
-          : "border-border/30 bg-muted/20 opacity-40"
+          ? "border-[var(--gold)]/25 bg-gradient-to-r from-[var(--gold)]/8 to-transparent"
+          : "border-border/20 bg-muted/10 opacity-40"
       )}
     >
       <div
         className={cn(
-          "flex h-10 w-10 items-center justify-center rounded-lg text-xl",
-          unlocked ? "bg-[var(--gold)]/10" : "bg-muted/50 grayscale"
+          "flex h-11 w-11 items-center justify-center rounded-xl text-xl transition-all",
+          unlocked
+            ? "bg-[var(--gold)]/15 shadow-sm shadow-[var(--gold)]/10"
+            : "bg-muted/30 grayscale"
         )}
       >
         {unlocked ? achievement.icon : "🔒"}
@@ -40,12 +42,12 @@ export function AchievementCard({
         >
           {achievement.name}
         </p>
-        <p className="text-xs text-muted-foreground">
+        <p className="text-xs text-muted-foreground/70">
           {achievement.description}
         </p>
         {unlocked && unlockedBy && (
-          <p className="mt-0.5 text-xs font-medium text-[var(--gold)]">
-            Unlocked by {unlockedBy}
+          <p className="mt-0.5 flex items-center gap-1 text-xs font-medium text-[var(--gold)]">
+            <span className="text-[10px]">🐾</span> {unlockedBy}
           </p>
         )}
       </div>

@@ -24,39 +24,47 @@ export default function HistoryPage() {
 
   return (
     <div className="mx-auto max-w-md space-y-6 px-4 pb-24 pt-8">
-      <h1 className="text-center text-xs font-bold uppercase tracking-[0.3em] text-muted-foreground">
-        Match History
-      </h1>
+      <div className="text-center">
+        <div className="mb-1 text-lg">📜</div>
+        <h1 className="text-xs font-black uppercase tracking-[0.3em] text-muted-foreground">
+          Match History
+        </h1>
+      </div>
 
       {matches.length === 0 ? (
         <div className="py-12 text-center">
-          <p className="text-4xl">🏓</p>
-          <p className="mt-2 text-sm text-muted-foreground">
-            No matches yet. Your rivalry story starts with the first
-            serve.
+          <div className="animate-float text-4xl">🐱</div>
+          <p className="mt-3 text-sm text-muted-foreground">
+            No matches yet. The cat is waiting for the first serve!
           </p>
         </div>
       ) : (
         <div className="space-y-6">
           {Object.entries(grouped).map(([month, monthMatches]) => (
-            <div key={month} className="space-y-2">
-              <h2 className="text-xs font-bold uppercase tracking-widest text-muted-foreground">
-                {month}
+            <div key={month} className="space-y-3">
+              <h2 className="flex items-center gap-2 text-xs font-bold uppercase tracking-widest text-muted-foreground">
+                <span>🐾</span> {month}
               </h2>
-              <div className="relative space-y-3 pl-4">
+              <div className="relative space-y-3 pl-5">
                 {/* Timeline line */}
-                <div className="absolute bottom-2 left-[7px] top-2 w-[2px] bg-border/50" />
+                <div className="absolute bottom-2 left-[9px] top-2 w-[2px] rounded-full bg-gradient-to-b from-primary/30 via-border/50 to-transparent" />
 
-                {monthMatches!.map((match) => {
+                {monthMatches!.map((match, i) => {
                   const winnerColor =
                     match.winnerId === "player1"
                       ? "var(--player1)"
                       : "var(--player2)"
                   return (
-                    <div key={match.id} className="relative">
-                      {/* Timeline dot */}
+                    <div
+                      key={match.id}
+                      className="animate-slide-up relative"
+                      style={{
+                        animationDelay: `${i * 60}ms`,
+                      }}
+                    >
+                      {/* Timeline dot — paw-shaped */}
                       <div
-                        className="absolute -left-[9px] top-4 h-3 w-3 rounded-full border-2 border-background"
+                        className="absolute -left-[11px] top-4 flex h-4 w-4 items-center justify-center rounded-full border-2 border-background text-[8px]"
                         style={{
                           backgroundColor: winnerColor,
                         }}
@@ -71,8 +79,8 @@ export default function HistoryPage() {
 
           {/* Rivalry start marker */}
           <div className="text-center">
-            <div className="inline-flex items-center gap-2 rounded-full border border-border/50 bg-muted/30 px-3 py-1.5 text-xs text-muted-foreground">
-              The rivalry began
+            <div className="inline-flex items-center gap-2 rounded-full border border-primary/20 bg-primary/5 px-4 py-2 text-xs font-medium text-primary/70">
+              🐱 The rivalry began 🐱
             </div>
           </div>
         </div>

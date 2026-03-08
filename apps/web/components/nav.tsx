@@ -20,8 +20,8 @@ export function Nav() {
   if (!loaded || !state.setupComplete) return null
 
   return (
-    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border/50 bg-background/80 backdrop-blur-xl">
-      <div className="mx-auto flex max-w-md items-center justify-around py-2 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
+    <nav className="fixed bottom-0 left-0 right-0 z-50 border-t border-border/30 bg-card/80 backdrop-blur-2xl">
+      <div className="mx-auto flex max-w-md items-center justify-around py-1.5 pb-[max(0.5rem,env(safe-area-inset-bottom))]">
         {links.map(({ href, label, icon: Icon }) => {
           const active = pathname === href
           return (
@@ -29,20 +29,26 @@ export function Nav() {
               key={href}
               href={href}
               className={cn(
-                "flex flex-col items-center gap-0.5 px-3 py-1.5 text-xs transition-colors",
+                "relative flex flex-col items-center gap-0.5 rounded-xl px-4 py-1.5 text-xs transition-all",
                 active
-                  ? "text-foreground"
+                  ? "text-primary"
                   : "text-muted-foreground hover:text-foreground"
               )}
             >
+              {active && (
+                <div className="absolute inset-0 rounded-xl bg-primary/8" />
+              )}
               <Icon
-                className={cn("h-5 w-5", active && "text-primary")}
-                strokeWidth={active ? 2.5 : 2}
+                className={cn(
+                  "relative h-5 w-5",
+                  active && "text-primary"
+                )}
+                strokeWidth={active ? 2.5 : 1.8}
               />
               <span
                 className={cn(
-                  "font-medium",
-                  active && "font-bold"
+                  "relative text-[10px]",
+                  active ? "font-bold" : "font-medium"
                 )}
               >
                 {label}
